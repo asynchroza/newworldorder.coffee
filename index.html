@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New World Order Coffee · Experimental coffee roasted in Sofia</title>
+<meta name="description" content="One-off coffees that break with tradition. Experimental coffee, roasted in Sofia.">
+<meta property="og:title" content="New World Order Coffee">
+<meta property="og:description" content="One-off coffees that break with tradition. Roasted in Sofia.">
+<meta property="og:image" content="https://newworldorder.coffee/assets/og.png">
+<meta property="og:url" content="https://newworldorder.coffee/">
+<meta name="theme-color" content="#bd1a04">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --red: #bd1a04; --gold: #f6a524; --cream: #fbe9cf; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--red); color: var(--cream); font-family: 'Inter Tight', system-ui, sans-serif; }
+  .hero {
+    min-height: 100vh; min-height: 100svh;
+    max-width: 1280px; margin: 0 auto; padding: 56px 40px 0;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
+    column-gap: 64px; row-gap: 40px; overflow: hidden;
+  }
+  .copy {
+    align-self: center; padding-bottom: 56px;
+    display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center;
+  }
+  .eyebrow { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
+  h1 { margin: 0; width: 100%; max-width: 560px; }
+  h1 picture, h1 img { display: block; width: 100%; height: auto; }
+  .lede { margin: 0; font-size: 26px; line-height: 1.45; max-width: 480px; }
+  .art { align-self: end; position: relative; padding-top: 6%; display: flex; justify-content: center; }
+  .sun {
+    position: absolute; left: 50%; top: 0; transform: translateX(-50%);
+    width: 72%; aspect-ratio: 1; border-radius: 50%; background: var(--gold);
+  }
+  .art picture { position: relative; display: block; width: 100%; max-width: 620px; transform: translateX(-2.2%); }
+  .art img { display: block; width: 100%; height: auto; }
+  @media (max-width: 600px) {
+    .hero { padding: 40px 20px 0; }
+    .eyebrow { font-size: 14px; }
+    .lede { font-size: 21px; }
+  }
+</style>
+</head>
+<body>
+<main class="hero">
+  <div class="copy">
+    <p class="eyebrow">Experimental coffee · Roasted in Sofia</p>
+    <h1>
+      <picture>
+        <source srcset="assets/logo.webp" type="image/webp">
+        <img src="assets/logo.png" alt="New World Order Coffee" width="1200" height="482">
+      </picture>
+    </h1>
+    <p class="lede">One-off coffees that break with tradition.</p>
+  </div>
+  <div class="art">
+    <div class="sun" aria-hidden="true"></div>
+    <picture>
+      <source srcset="assets/knight.webp" type="image/webp">
+      <img src="assets/knight.png" alt="A knight in armour sitting with a sword, sipping coffee" width="1240" height="1026">
+    </picture>
+  </div>
+</main>
+</body>
+</html>
