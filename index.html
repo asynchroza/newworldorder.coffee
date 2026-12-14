@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>New World Order Coffee · Experimental coffee roasted in Sofia</title>
-<meta name="description" content="One-off coffees that break with tradition. Experimental coffee, roasted in Sofia.">
+<title>New World Order Coffee · One-off coffees roasted in Sofia</title>
+<meta name="description" content="One-off coffees that break with tradition. Small, single batches, roasted in Sofia. Currently roasting: Batch 001, Ethiopia Sheka.">
 <meta property="og:title" content="New World Order Coffee">
-<meta property="og:description" content="One-off coffees that break with tradition. Roasted in Sofia.">
+<meta property="og:description" content="One-off coffees that break with tradition. Currently roasting: Batch 001, Ethiopia Sheka.">
 <meta property="og:image" content="https://newworldorder.coffee/assets/og.png">
 <meta property="og:url" content="https://newworldorder.coffee/">
 <meta name="theme-color" content="#bd1a04">
@@ -14,58 +14,164 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root { --red: #bd1a04; --gold: #f6a524; --cream: #fbe9cf; }
+  :root { --red: #bd1a04; --gold: #f6a524; --cream: #fbe9cf; --paper: #f5ecdd; --ink: #1c1b10; --muted: #6b6250; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--red); color: var(--cream); font-family: 'Inter Tight', system-ui, sans-serif; }
-  .hero {
-    min-height: 100vh; min-height: 100svh;
-    max-width: 1280px; margin: 0 auto; padding: 56px 40px;
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
-    column-gap: 64px; row-gap: 40px; align-items: center; align-content: center; overflow: hidden;
-  }
-  .copy {
-    align-self: center;
-    display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center;
-  }
-  .eyebrow { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
-  h1 { margin: 0; width: 100%; max-width: 560px; }
-  h1 picture, h1 img { display: block; width: 100%; height: auto; }
-  .lede { margin: 0; font-size: 26px; line-height: 1.45; max-width: 480px; }
-  .art { align-self: center; position: relative; padding-top: 6%; display: flex; justify-content: center; }
-  .sun {
-    position: absolute; left: 50%; top: 0; transform: translateX(-50%);
-    width: 72%; aspect-ratio: 1; border-radius: 50%; background: var(--gold);
-  }
-  .art picture { position: relative; display: block; width: 100%; max-width: 620px; transform: translateX(-2.2%); }
-  .art img { display: block; width: 100%; height: auto; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Inter Tight', system-ui, sans-serif; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: var(--red); }
+  a:hover { color: var(--ink); }
+
+  .announce { background: var(--ink); color: var(--cream); text-align: center; padding: 11px 20px; font-size: 13px; letter-spacing: 0.08em; }
+
+  .site-header { background: var(--paper); border-bottom: 1px solid #ded2bc; }
+  .nav { max-width: 1280px; margin: 0 auto; padding: 18px 40px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px;
+         font-size: 14px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
+  .nav a { color: var(--ink); text-decoration: none; }
+  .nav .right { justify-self: end; }
+  .nav .logo img { height: 60px; width: auto; }
+
+  .hero { background: var(--red); color: var(--cream); overflow: hidden; }
+  .hero-inner { max-width: 1200px; margin: 0 auto; padding: 88px 40px 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .hero h1 { margin: 0; max-width: 760px; font-size: clamp(40px, 5vw, 60px); font-weight: 600; line-height: 1.05; letter-spacing: -0.02em; }
+  .hero p { margin: 20px 0 0; font-size: 19px; line-height: 1.5; max-width: 520px; }
+  .button { margin-top: 32px; display: inline-flex; align-items: center; height: 52px; padding: 0 28px; border-radius: 999px;
+            background: var(--cream); color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 600; }
+  .button:hover { background: #fff; color: var(--ink); }
+  .art { position: relative; width: 100%; max-width: 600px; margin-top: 64px; padding-top: 6%; }
+  .sun { position: absolute; left: 50%; top: 0; transform: translateX(-50%); width: 72%; aspect-ratio: 1; border-radius: 50%; background: var(--gold); }
+  .art picture { position: relative; display: block; transform: translateX(-2.2%); }
+  .art img { width: 100%; }
+
+  .batch { background: var(--paper); }
+  .batch-inner { max-width: 1040px; margin: 0 auto; padding: 120px 40px; display: flex; flex-direction: column; gap: 72px; }
+  .batch header { display: flex; flex-direction: column; gap: 16px; }
+  .eyebrow { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .eyebrow.red { color: var(--red); }
+  .batch h2 { margin: 0; font-size: clamp(44px, 6vw, 72px); font-weight: 600; line-height: 1; letter-spacing: -0.02em; }
+  .batch .sub { margin: 0; font-size: 20px; color: #5b5240; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 64px; align-items: start; }
+  .story { display: flex; flex-direction: column; gap: 20px; font-size: 18px; line-height: 1.7; color: #33302a; }
+  .story p { margin: 0; }
+  .specs { margin: 0; display: grid; grid-template-columns: max-content 1fr; column-gap: 32px; row-gap: 14px; font-size: 16px; border-top: 1px solid var(--ink); padding-top: 20px; }
+  .specs dt { color: var(--muted); }
+  .specs dd { margin: 0; }
+  .specs dd.empty { color: var(--muted); }
+  .gallery { display: flex; flex-direction: column; gap: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+  .slot { aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--muted); }
+  .slot.photo { background: #e7dcc7; }
+  .slot.pending { border: 1px dashed #8a7f69; }
+
+  .site-footer { background: var(--ink); color: var(--cream); }
+  .footer-inner { max-width: 1040px; margin: 0 auto; padding: 72px 40px 40px; display: flex; flex-direction: column; align-items: center; gap: 32px; text-align: center; }
+  .footer-inner img { height: 72px; width: auto; }
+  .footer-inner p { margin: 0; font-size: 16px; line-height: 1.6; color: #d9ccb4; }
+  .footer-inner a { color: var(--cream); }
+  .footer-inner small { font-size: 13px; color: #a89c84; }
+
   @media (max-width: 600px) {
-    .hero { padding: 40px 20px; }
-    .eyebrow { font-size: 14px; }
-    .lede { font-size: 21px; }
+    .nav { padding: 14px 20px; gap: 12px; font-size: 12px; }
+    .nav .logo img { height: 44px; }
+    .hero-inner { padding: 64px 20px 0; }
+    .hero p { font-size: 17px; }
+    .batch-inner { padding: 80px 20px; gap: 56px; }
+    .cols { gap: 40px; }
+    .specs { column-gap: 20px; font-size: 15px; }
   }
 </style>
 </head>
 <body>
-<main class="hero">
-  <div class="copy">
-    <p class="eyebrow">Experimental coffee · Roasted in Sofia</p>
-    <h1>
+
+<div class="announce">Currently roasting: Batch 001 · Ethiopia Sheka</div>
+
+<header class="site-header">
+  <nav class="nav">
+    <div><a href="#batch-001">Coffee</a></div>
+    <a class="logo" href="#top" aria-label="New World Order Coffee, home">
       <picture>
-        <source srcset="assets/logo.webp" type="image/webp">
-        <img src="assets/logo.png" alt="New World Order Coffee" width="1200" height="482">
+        <source srcset="assets/logo-dark.webp" type="image/webp">
+        <img src="assets/logo-dark.png" alt="New World Order Coffee" width="900" height="361">
       </picture>
-    </h1>
-    <p class="lede">One-off coffees that break with tradition.</p>
-  </div>
-  <div class="art">
-    <div class="sun" aria-hidden="true"></div>
-    <picture>
-      <source srcset="assets/knight.webp" type="image/webp">
-      <img src="assets/knight.png" alt="A knight in armour sitting with a sword, sipping coffee" width="1240" height="1026">
-    </picture>
-  </div>
+    </a>
+    <div class="right"><a href="#contact">Contact</a></div>
+  </nav>
+</header>
+
+<main>
+  <section id="top" class="hero">
+    <div class="hero-inner">
+      <h1>One-off coffees that break with tradition.</h1>
+      <p>Small, single batches, roasted in Sofia. When one is gone, the next is something new.</p>
+      <a class="button" href="#batch-001">Meet Batch 001</a>
+      <div class="art">
+        <div class="sun" aria-hidden="true"></div>
+        <picture>
+          <source srcset="assets/knight.webp" type="image/webp">
+          <img src="assets/knight.png" alt="A knight in armour sitting with a sword, sipping coffee" width="1240" height="1026">
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <section id="batch-001" class="batch">
+    <div class="batch-inner">
+      <header>
+        <p class="eyebrow red">Batch 001 · Coming soon</p>
+        <h2>Ethiopia Sheka</h2>
+        <p class="sub">Sheka Forest Biosphere Reserve · Washed · Heirloom</p>
+      </header>
+
+      <div class="cols">
+        <div class="story">
+          <p>Our first coffee doesn't come from a farm. It grows in the Sheka Forest in southwest Ethiopia, a UNESCO biosphere reserve and one of the richest patches of biodiversity in Africa. The coffee trees grow half-wild under the shade of native forest, in a landscape of steady rain and deep, fertile soil.</p>
+          <p>It's produced by Limmu Kossa together with local farmers and forest communities. Cherries are picked by hand, sorted, pulped, fermented, washed and then dried slowly on raised beds. Every lot is traceable back to where it was grown.</p>
+          <p>We bought it green. The roast is still to come.</p>
+        </div>
+        <dl class="specs">
+          <dt>Origin</dt><dd>Sheka Forest, southwest Ethiopia</dd>
+          <dt>Producer</dt><dd>Limmu Kossa and forest communities</dd>
+          <dt>Altitude</dt><dd>1,680–1,950 m</dd>
+          <dt>Variety</dt><dd>Ethiopian heirloom</dd>
+          <dt>Process</dt><dd>Fully washed, dried on raised beds</dd>
+          <dt>Grade</dt><dd>Grade 1</dd>
+          <dt>Green notes</dt><dd>Peach, bergamot, vanilla, black tea</dd>
+          <dt>Roast level</dt><dd class="empty">—</dd>
+        </dl>
+      </div>
+
+      <div class="gallery">
+        <p class="eyebrow">From the forest</p>
+        <div class="grid">
+          <div class="slot photo">Farm photo 1</div>
+          <div class="slot photo">Farm photo 2</div>
+          <div class="slot photo">Farm photo 3</div>
+        </div>
+      </div>
+
+      <div class="gallery">
+        <p class="eyebrow">The roast</p>
+        <div class="grid">
+          <div class="slot pending">Roast photo, after roasting</div>
+          <div class="slot pending">Roast photo, after roasting</div>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer id="contact" class="site-footer">
+  <div class="footer-inner">
+    <picture>
+      <source srcset="assets/logo-cream.webp" type="image/webp">
+      <img src="assets/logo-cream.png" alt="New World Order Coffee" width="900" height="361">
+    </picture>
+    <p>Roasted in Sofia, Bulgaria<br><a href="https://www.instagram.com/newworldorder.coffee/">@newworldorder.coffee</a></p>
+    <small>© 2026 New World Order Coffee</small>
+  </div>
+</footer>
+
 </body>
 </html>
